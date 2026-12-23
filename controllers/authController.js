@@ -114,16 +114,18 @@ exports.logout = (req, res) => {
 exports.getMockOAuth = (req, res) => {
   const { platform } = req.params;
 
-  if (platform !== 'github' && platform !== 'leetcode') {
+  if (!['github', 'google', 'leetcode'].includes(platform)) {
     req.session.error = 'Invalid authentication provider';
     return res.redirect('/login');
   }
 
   // Generate a mock suggested username
   const randNum = Math.floor(Math.random() * 900) + 100;
-  const suggestedUsername = platform === 'github'
-    ? `github_dev_${randNum}`
-    : `leetcode_coder_${randNum}`;
+  const suggestedUsername = {
+    github: `github_dev_${randNum}`,
+    google: `google_user_${randNum}`,
+    leetcode: `leetcode_coder_${randNum}`
+  }[platform];
 
   res.render('mock-oauth', {
     platform,
@@ -136,6 +138,11 @@ exports.getMockOAuth = (req, res) => {
 exports.postMockOAuth = async (req, res) => {
   const { platform } = req.params;
   const { username } = req.body;
+
+  if (!['github', 'google', 'leetcode'].includes(platform)) {
+    req.session.error = 'Invalid authentication provider';
+    return res.redirect('/login');
+  }
 
   if (!username || username.trim().length === 0) {
     req.session.error = 'Username is required to mock authorize';
@@ -177,12 +184,17 @@ exports.postMockOAuth = async (req, res) => {
 
     // Sign the user in
     req.session.userId = user._id;
+    const providerName = {
+      github: 'GitHub',
+      google: 'Google',
+      leetcode: 'LeetCode'
+    }[platform];
 
     if (user.isProfileComplete) {
-      req.session.success = `Welcome back! Authenticated via ${platform === 'github' ? 'GitHub' : 'LeetCode'}`;
+      req.session.success = `Welcome back! Authenticated via ${providerName}`;
       res.redirect('/dashboard');
     } else {
-      req.session.success = `Successfully authenticated via ${platform === 'github' ? 'GitHub' : 'LeetCode'}! Please complete your student profile.`;
+      req.session.success = `Successfully authenticated via ${providerName}! Please complete your student profile.`;
       res.redirect('/profile/setup');
     }
   } catch (error) {

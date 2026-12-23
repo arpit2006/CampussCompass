@@ -17,6 +17,8 @@
         <div class="oauth-logo <%= platform %>">
           <% if (platform === 'github') { %>
             <i class="fa-brands fa-github"></i>
+          <% } else if (platform === 'google') { %>
+            <i class="fa-brands fa-google"></i>
           <% } else { %>
             <i class="fa-solid fa-code"></i>
           <% } %>
@@ -31,17 +33,19 @@
 
       <div class="oauth-consent-text">
         <p>
-          <strong>CampusCompass</strong> is requesting permission to access your public profile data and email address from <strong><%= platform === 'github' ? 'GitHub' : 'LeetCode' %></strong>.
+          <strong>CampusCompass</strong> is requesting permission to access your public profile data and email address from <strong><%= platform === 'github' ? 'GitHub' : (platform === 'google' ? 'Google' : 'LeetCode') %></strong>.
         </p>
       </div>
 
       <form action="/auth/<%= platform %>" method="POST" class="auth-form">
         <input type="hidden" name="_csrf" value="<%= csrfToken %>">
         <div class="form-group">
-          <label for="username">Simulated <%= platform === 'github' ? 'GitHub' : 'LeetCode' %> Username</label>
+          <label for="username">Simulated <%= platform === 'github' ? 'GitHub' : (platform === 'google' ? 'Google' : 'LeetCode') %> Username</label>
           <div class="input-wrapper">
             <% if (platform === 'github') { %>
               <i class="fa-brands fa-github"></i>
+            <% } else if (platform === 'google') { %>
+              <i class="fa-brands fa-google"></i>
             <% } else { %>
               <i class="fa-solid fa-code"></i>
             <% } %>

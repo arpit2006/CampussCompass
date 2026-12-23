@@ -1602,7 +1602,7 @@ ul {
 
 .social-auth-buttons {
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 12px;
   margin-bottom: 16px;
 }
@@ -1635,6 +1635,14 @@ ul {
   border-color: #f59e0b;
   color: #d97706;
   box-shadow: 2px 2px 0px #d97706;
+  transform: translate(-1px, -1px);
+}
+
+.btn-google-login:hover {
+  background-color: #fff5f5;
+  border-color: #4285f4;
+  color: #4285f4;
+  box-shadow: 2px 2px 0px #4285f4;
   transform: translate(-1px, -1px);
 }
 
@@ -1681,6 +1689,13 @@ ul {
   color: #d97706;
   border-color: #f59e0b;
   box-shadow: 2px 2px 0px #d97706;
+}
+
+.oauth-logo.google {
+  background-color: #fff5f5;
+  color: #4285f4;
+  border-color: #4285f4;
+  box-shadow: 2px 2px 0px #4285f4;
 }
 
 .oauth-logo.brand {
