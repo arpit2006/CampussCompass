@@ -132,7 +132,7 @@ test('Google mock OAuth creates a user and starts the profile flow', async () =>
 
   const csrfToken = extractCsrfToken(googleHtml);
   const googleCookie = extractSessionCookie(googlePage);
-  const username = `google_test_${Date.now()}`;
+  const username = `google.test.${Date.now()}@gmail.com`;
   const response = await request('/auth/google', {
     method: 'POST',
     headers: {
@@ -147,7 +147,7 @@ test('Google mock OAuth creates a user and starts the profile flow', async () =>
 
   assert.equal(response.status, 302);
   assert.equal(response.headers.get('location'), '/profile/setup');
-  assert.ok(await User.findOne({ email: `${username.toLowerCase()}@google.com` }));
+  assert.ok(await User.findOne({ email: username.toLowerCase() }));
 });
 
 test('logged-in users are redirected away from guest-only auth pages', async () => {

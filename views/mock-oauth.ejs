@@ -40,7 +40,7 @@
       <form action="/auth/<%= platform %>" method="POST" class="auth-form">
         <input type="hidden" name="_csrf" value="<%= csrfToken %>">
         <div class="form-group">
-          <label for="username">Simulated <%= platform === 'github' ? 'GitHub' : (platform === 'google' ? 'Google' : 'LeetCode') %> Username</label>
+          <label for="username">Simulated <%= platform === 'github' ? 'GitHub Username' : (platform === 'google' ? 'Gmail Address' : 'LeetCode Username') %></label>
           <div class="input-wrapper">
             <% if (platform === 'github') { %>
               <i class="fa-brands fa-github"></i>
@@ -49,9 +49,9 @@
             <% } else { %>
               <i class="fa-solid fa-code"></i>
             <% } %>
-            <input type="text" id="username" name="username" value="<%= suggestedUsername %>" required placeholder="Enter username">
+            <input type="<%= platform === 'google' ? 'email' : 'text' %>" id="username" name="username" value="<%= suggestedUsername %>" required placeholder="<%= platform === 'google' ? 'Enter Gmail address' : 'Enter username' %>">
           </div>
-          <span class="help-text">You can change this simulated username to log in as a different user.</span>
+          <span class="help-text">You can change this simulated <%= platform === 'google' ? 'Gmail address' : 'username' %> to log in as a different user.</span>
         </div>
 
         <button type="submit" class="btn btn-primary btn-full">

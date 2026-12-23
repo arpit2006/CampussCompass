@@ -123,7 +123,7 @@ exports.getMockOAuth = (req, res) => {
   const randNum = Math.floor(Math.random() * 900) + 100;
   const suggestedUsername = {
     github: `github_dev_${randNum}`,
-    google: `google_user_${randNum}`,
+    google: `google.user.${randNum}@gmail.com`,
     leetcode: `leetcode_coder_${randNum}`
   }[platform];
 
@@ -150,7 +150,15 @@ exports.postMockOAuth = async (req, res) => {
   }
 
   const cleanUsername = username.trim();
-  const simulatedEmail = `${cleanUsername.toLowerCase()}@${platform}.com`;
+
+  if (platform === 'google' && !/^[^\s@]+@gmail\.com$/i.test(cleanUsername)) {
+    req.session.error = 'A valid Gmail address is required to mock authorize';
+    return res.redirect(`/auth/${platform}`);
+  }
+
+  const simulatedEmail = platform === 'google'
+    ? cleanUsername.toLowerCase()
+    : `${cleanUsername.toLowerCase()}@${platform}.com`;
 
   try {
     // Check if a user with this simulated social email already exists
