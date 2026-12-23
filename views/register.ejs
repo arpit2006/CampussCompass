@@ -26,7 +26,7 @@
             </div>
           <% } %>
 
-          <form action="/register" method="POST" class="auth-form">
+          <form action="/register" method="POST" class="auth-form" id="registerForm">
             <input type="hidden" name="_csrf" value="<%= csrfToken %>">
             <div class="form-group">
               <label for="email">Email Address</label>
@@ -40,7 +40,10 @@
               <label for="password">Password (min. 6 characters)</label>
               <div class="input-wrapper">
                 <i class="fa-solid fa-lock"></i>
-                <input type="password" id="password" name="password" placeholder="••••••••" minlength="6" required>
+                <input type="password" id="password" name="password" placeholder="••••••••" minlength="6" autocomplete="new-password" aria-describedby="passwordMatchStatus" required>
+                <button type="button" class="password-toggle password-toggle-btn" id="togglePassword" data-password-toggle data-target="password" aria-label="Show password" aria-pressed="false" title="Show password">
+                  <i class="fa-solid fa-eye" aria-hidden="true"></i>
+                </button>
               </div>
             </div>
 
@@ -48,8 +51,12 @@
               <label for="confirmPassword">Confirm Password</label>
               <div class="input-wrapper">
                 <i class="fa-solid fa-lock"></i>
-                <input type="password" id="confirmPassword" name="confirmPassword" placeholder="••••••••" minlength="6" required>
+                <input type="password" id="confirmPassword" name="confirmPassword" placeholder="••••••••" minlength="6" autocomplete="new-password" aria-describedby="passwordMatchStatus" required>
+                <button type="button" class="password-toggle password-toggle-btn" id="toggleConfirmPassword" data-password-toggle data-target="confirmPassword" aria-label="Show confirm password" aria-pressed="false" title="Show confirm password">
+                  <i class="fa-solid fa-eye" aria-hidden="true"></i>
+                </button>
               </div>
+              <p id="passwordMatchStatus" class="password-match-status" role="status" aria-live="polite"></p>
             </div>
 
             <button type="submit" class="btn btn-primary btn-full">Register <i class="fa-solid fa-user-plus"></i></button>

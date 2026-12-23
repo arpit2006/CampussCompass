@@ -1779,6 +1779,62 @@ ul {
   box-shadow: 2px 2px 0px var(--border-dark);
 }
 
+.input-wrapper input.password-mismatch,
+.input-wrapper input.is-invalid {
+  border-color: var(--danger);
+  box-shadow: 2px 2px 0px rgba(185, 60, 60, 0.35);
+}
+
+.password-toggle {
+  position: absolute;
+  right: 10px;
+  width: 34px;
+  height: 34px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  border: none;
+  border-radius: var(--radius);
+  background: transparent;
+  color: var(--text-muted);
+  cursor: pointer;
+}
+
+.password-toggle:hover,
+.password-toggle:focus-visible {
+  color: var(--primary);
+  background: var(--bg-darker);
+  outline: none;
+}
+
+.password-toggle i {
+  position: static;
+  left: auto;
+  color: inherit;
+  font-size: 14px;
+}
+
+.input-wrapper input[type="password"],
+.input-wrapper input[type="text"] {
+  padding-right: 48px;
+}
+
+.password-match-status {
+  min-height: 18px;
+  margin: 0;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.password-match-status.password-match {
+  color: var(--success);
+}
+
+.password-match-status.password-mismatch {
+  color: var(--danger);
+}
+
 .form-hint-text {
   font-size: 11px;
   color: var(--text-muted);

@@ -1,4 +1,88 @@
 document.addEventListener("DOMContentLoaded", () => {
+  // --- Password visibility toggles ---
+  document.querySelectorAll("[data-password-toggle]").forEach((button) => {
+    const targetId = button.dataset.target;
+    const input = document.getElementById(targetId);
+    if (!input) return;
+
+    button.addEventListener("click", () => {
+      const isVisible = input.type === "text";
+      input.type = isVisible ? "password" : "text";
+      button.setAttribute("aria-pressed", String(!isVisible));
+
+      const fieldName = targetId === "confirmPassword"
+        ? "confirm password"
+        : "password";
+      button.setAttribute("aria-label", isVisible
+        ? `Show ${fieldName}`
+        : `Hide ${fieldName}`);
+      button.title = isVisible ? `Show ${fieldName}` : `Hide ${fieldName}`;
+
+      const icon = button.querySelector("i");
+      if (icon) {
+        icon.className = isVisible
+          ? "fa-solid fa-eye"
+          : "fa-solid fa-eye-slash";
+      }
+    });
+  });
+
+  // --- Registration password confirmation validation ---
+  const registerForm = document.getElementById("registerForm");
+  const passwordInput = document.getElementById("password");
+  const confirmPasswordInput = document.getElementById("confirmPassword");
+  const passwordMatchStatus = document.getElementById("passwordMatchStatus");
+
+  if (registerForm && passwordInput && confirmPasswordInput) {
+    const updatePasswordMatch = () => {
+      const password = passwordInput.value;
+      const confirmPassword = confirmPasswordInput.value;
+      const hasInput = password.length > 0 || confirmPassword.length > 0;
+      const matches = password === confirmPassword && hasInput;
+
+      passwordInput.classList.toggle("password-mismatch", hasInput && !matches);
+      confirmPasswordInput.classList.toggle("password-mismatch", hasInput && !matches);
+      passwordInput.classList.toggle("is-invalid", hasInput && !matches);
+      confirmPasswordInput.classList.toggle("is-invalid", hasInput && !matches);
+      passwordInput.setAttribute("aria-invalid", String(hasInput && !matches));
+      confirmPasswordInput.setAttribute("aria-invalid", String(hasInput && !matches));
+
+      if (!hasInput) {
+        passwordMatchStatus.textContent = "";
+        passwordMatchStatus.className = "password-match-status";
+        passwordInput.setCustomValidity("");
+        confirmPasswordInput.setCustomValidity("");
+        return true;
+      }
+
+      if (matches) {
+        passwordMatchStatus.textContent = "Passwords match";
+        passwordMatchStatus.className = "password-match-status password-match";
+        passwordInput.setCustomValidity("");
+        confirmPasswordInput.setCustomValidity("");
+        return true;
+      }
+
+      passwordMatchStatus.textContent = "Passwords do not match";
+      passwordMatchStatus.className = "password-match-status password-mismatch";
+      passwordInput.setCustomValidity("Passwords do not match");
+      confirmPasswordInput.setCustomValidity("Passwords do not match");
+      return false;
+    };
+
+    passwordInput.addEventListener("input", updatePasswordMatch);
+    confirmPasswordInput.addEventListener("input", updatePasswordMatch);
+
+    registerForm.addEventListener("submit", (event) => {
+      if (!updatePasswordMatch()) {
+        event.preventDefault();
+        confirmPasswordInput.focus();
+      }
+    });
+
+    updatePasswordMatch();
+  }
+
   // --- Live GitHub Stars & Forks ---
   const starsEl = document.getElementById("github-stars");
   const forksEl = document.getElementById("github-forks");

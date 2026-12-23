@@ -33,7 +33,7 @@
             </div>
           <% } %>
 
-          <form action="/login" method="POST" class="auth-form">
+          <form action="/login" method="POST" class="auth-form" id="loginForm">
             <input type="hidden" name="_csrf" value="<%= csrfToken %>">
             <div class="form-group">
               <label for="email">Email Address</label>
@@ -47,7 +47,10 @@
               <label for="password">Password</label>
               <div class="input-wrapper">
                 <i class="fa-solid fa-lock"></i>
-                <input type="password" id="password" name="password" placeholder="••••••••" required>
+                <input type="password" id="password" name="password" placeholder="••••••••" autocomplete="current-password" required>
+                <button type="button" class="password-toggle password-toggle-btn" id="togglePassword" data-password-toggle data-target="password" aria-label="Show password" aria-pressed="false" title="Show password">
+                  <i class="fa-solid fa-eye" aria-hidden="true"></i>
+                </button>
               </div>
             </div>
 
