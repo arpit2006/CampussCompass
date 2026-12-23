@@ -113,13 +113,15 @@ const loginAs = async user => {
 test('logged-out users can access guest-only auth pages', async () => {
   const loginResponse = await request('/login');
   assert.equal(loginResponse.status, 200);
-  assert.match(await loginResponse.text(), /Welcome Back/);
-  assert.match(await loginResponse.text(), /\/auth\/google/);
+  const loginHtml = await loginResponse.text();
+  assert.match(loginHtml, /Welcome Back/);
+  assert.match(loginHtml, /\/auth\/google/);
 
   const registerResponse = await request('/register');
   assert.equal(registerResponse.status, 200);
-  assert.match(await registerResponse.text(), /Create Account/);
-  assert.match(await registerResponse.text(), /\/auth\/google/);
+  const registerHtml = await registerResponse.text();
+  assert.match(registerHtml, /Create Account/);
+  assert.match(registerHtml, /\/auth\/google/);
 });
 
 test('Google mock OAuth creates a user and starts the profile flow', async () => {
