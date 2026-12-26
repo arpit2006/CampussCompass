@@ -28,7 +28,7 @@ CampusCompass is a server-rendered app (EJS), not a JSON API. Successful `GET` r
 | GET | `/login` | `ensureGuest` | Login form |
 | POST | `/login` | `ensureGuest` | Authenticate |
 | GET | `/logout` | `ensureAuth` | Destroy the session |
-| GET | `/auth/:platform` | `ensureGuest` | Mock OAuth consent screen |
+| GET | `/auth/:platform` | `ensureGuest` | Mock OAuth consent screen (`github`, `google`, or `leetcode`) |
 | POST | `/auth/:platform` | `ensureGuest` | Mock OAuth callback |
 | GET | `/profile/setup` | `ensureAuth`, `ensureProfileIncomplete` | Onboarding form |
 | POST | `/profile/setup` | `ensureAuth`, `ensureProfileIncomplete` | Save onboarding profile |

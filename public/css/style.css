@@ -1602,7 +1602,7 @@ ul {
 
 .social-auth-buttons {
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 12px;
   margin-bottom: 16px;
 }
@@ -1624,6 +1624,56 @@ ul {
   text-decoration: none;
 }
 
+.social-auth-tooltip-wrapper {
+  position: relative;
+  display: inline-flex;
+  width: 100%;
+  outline: none;
+}
+
+.social-auth-tooltip-wrapper:focus-visible .btn-social-disabled {
+  outline: 2px solid var(--primary);
+  outline-offset: 2px;
+}
+
+.social-auth-tooltip-wrapper::after {
+  content: attr(data-tooltip);
+  position: absolute;
+  bottom: calc(100% + 8px);
+  left: 50%;
+  transform: translateX(-50%) translateY(4px);
+  background-color: var(--text);
+  color: var(--surface);
+  font-size: 11px;
+  font-weight: 600;
+  padding: 4px 8px;
+  border-radius: 4px;
+  white-space: nowrap;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.15s ease, transform 0.15s ease;
+  z-index: 20;
+}
+
+.social-auth-tooltip-wrapper:hover::after,
+.social-auth-tooltip-wrapper:focus::after,
+.social-auth-tooltip-wrapper:focus-within::after {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
+}
+
+.btn-social-disabled {
+  width: 100%;
+  opacity: 0.65;
+  cursor: not-allowed;
+  pointer-events: none;
+}
+
+.social-lock-icon {
+  font-size: 10px;
+  opacity: 0.85;
+}
+
 .btn-github-login:hover {
   background-color: var(--bg-darker);
   box-shadow: 2px 2px 0px var(--border-dark);
@@ -1635,6 +1685,14 @@ ul {
   border-color: #f59e0b;
   color: #d97706;
   box-shadow: 2px 2px 0px #d97706;
+  transform: translate(-1px, -1px);
+}
+
+.btn-google-login:hover {
+  background-color: #fff5f5;
+  border-color: #4285f4;
+  color: #4285f4;
+  box-shadow: 2px 2px 0px #4285f4;
   transform: translate(-1px, -1px);
 }
 
@@ -1681,6 +1739,13 @@ ul {
   color: #d97706;
   border-color: #f59e0b;
   box-shadow: 2px 2px 0px #d97706;
+}
+
+.oauth-logo.google {
+  background-color: #fff5f5;
+  color: #4285f4;
+  border-color: #4285f4;
+  box-shadow: 2px 2px 0px #4285f4;
 }
 
 .oauth-logo.brand {
@@ -1777,6 +1842,62 @@ ul {
   border-color: var(--border-dark);
   background-color: var(--surface);
   box-shadow: 2px 2px 0px var(--border-dark);
+}
+
+.input-wrapper input.password-mismatch,
+.input-wrapper input.is-invalid {
+  border-color: var(--danger);
+  box-shadow: 2px 2px 0px rgba(185, 60, 60, 0.35);
+}
+
+.password-toggle {
+  position: absolute;
+  right: 10px;
+  width: 34px;
+  height: 34px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  border: none;
+  border-radius: var(--radius);
+  background: transparent;
+  color: var(--text-muted);
+  cursor: pointer;
+}
+
+.password-toggle:hover,
+.password-toggle:focus-visible {
+  color: var(--primary);
+  background: var(--bg-darker);
+  outline: none;
+}
+
+.password-toggle i {
+  position: static;
+  left: auto;
+  color: inherit;
+  font-size: 14px;
+}
+
+.input-wrapper input[type="password"],
+.input-wrapper input[type="text"] {
+  padding-right: 48px;
+}
+
+.password-match-status {
+  min-height: 18px;
+  margin: 0;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.password-match-status.password-match {
+  color: var(--success);
+}
+
+.password-match-status.password-mismatch {
+  color: var(--danger);
 }
 
 .form-hint-text {

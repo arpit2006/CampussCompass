@@ -329,6 +329,7 @@ Displays a mock OAuth authorization page.
 Supported platforms:
 
 * `github`
+* `google`
 * `leetcode`
 
 Invalid platforms redirect to `/login`.
