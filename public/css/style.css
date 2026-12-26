@@ -1624,6 +1624,56 @@ ul {
   text-decoration: none;
 }
 
+.social-auth-tooltip-wrapper {
+  position: relative;
+  display: inline-flex;
+  width: 100%;
+  outline: none;
+}
+
+.social-auth-tooltip-wrapper:focus-visible .btn-social-disabled {
+  outline: 2px solid var(--primary);
+  outline-offset: 2px;
+}
+
+.social-auth-tooltip-wrapper::after {
+  content: attr(data-tooltip);
+  position: absolute;
+  bottom: calc(100% + 8px);
+  left: 50%;
+  transform: translateX(-50%) translateY(4px);
+  background-color: var(--text);
+  color: var(--surface);
+  font-size: 11px;
+  font-weight: 600;
+  padding: 4px 8px;
+  border-radius: 4px;
+  white-space: nowrap;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.15s ease, transform 0.15s ease;
+  z-index: 20;
+}
+
+.social-auth-tooltip-wrapper:hover::after,
+.social-auth-tooltip-wrapper:focus::after,
+.social-auth-tooltip-wrapper:focus-within::after {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
+}
+
+.btn-social-disabled {
+  width: 100%;
+  opacity: 0.65;
+  cursor: not-allowed;
+  pointer-events: none;
+}
+
+.social-lock-icon {
+  font-size: 10px;
+  opacity: 0.85;
+}
+
 .btn-github-login:hover {
   background-color: var(--bg-darker);
   box-shadow: 2px 2px 0px var(--border-dark);

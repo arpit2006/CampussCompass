@@ -62,15 +62,39 @@
           </div>
 
           <div class="social-auth-buttons">
-            <a href="/auth/github" class="btn btn-social-login btn-github-login">
-              <i class="fa-brands fa-github"></i> GitHub
-            </a>
-            <a href="/auth/google" class="btn btn-social-login btn-google-login">
-              <i class="fa-brands fa-google"></i> Google
-            </a>
-            <a href="/auth/leetcode" class="btn btn-social-login btn-leetcode-login">
-              <i class="fa-solid fa-code"></i> LeetCode
-            </a>
+            <% if (typeof isMockOAuthEnabled !== 'undefined' && isMockOAuthEnabled) { %>
+              <a href="/auth/github" class="btn btn-social-login btn-github-login">
+                <i class="fa-brands fa-github"></i> GitHub
+              </a>
+              <a href="/auth/google" class="btn btn-social-login btn-google-login">
+                <i class="fa-brands fa-google"></i> Google
+              </a>
+              <a href="/auth/leetcode" class="btn btn-social-login btn-leetcode-login">
+                <i class="fa-solid fa-code"></i> LeetCode
+              </a>
+            <% } else { %>
+              <span class="social-auth-tooltip-wrapper" tabindex="0" aria-label="GitHub login (Coming soon)" data-tooltip="Coming soon">
+                <button type="button" class="btn btn-social-login btn-github-login btn-social-disabled" disabled aria-disabled="true">
+                  <i class="fa-brands fa-github" aria-hidden="true"></i>
+                  <span>GitHub</span>
+                  <i class="fa-solid fa-lock social-lock-icon" aria-hidden="true"></i>
+                </button>
+              </span>
+              <span class="social-auth-tooltip-wrapper" tabindex="0" aria-label="Google login (Coming soon)" data-tooltip="Coming soon">
+                <button type="button" class="btn btn-social-login btn-google-login btn-social-disabled" disabled aria-disabled="true">
+                  <i class="fa-brands fa-google" aria-hidden="true"></i>
+                  <span>Google</span>
+                  <i class="fa-solid fa-lock social-lock-icon" aria-hidden="true"></i>
+                </button>
+              </span>
+              <span class="social-auth-tooltip-wrapper" tabindex="0" aria-label="LeetCode login (Coming soon)" data-tooltip="Coming soon">
+                <button type="button" class="btn btn-social-login btn-leetcode-login btn-social-disabled" disabled aria-disabled="true">
+                  <i class="fa-solid fa-code" aria-hidden="true"></i>
+                  <span>LeetCode</span>
+                  <i class="fa-solid fa-lock social-lock-icon" aria-hidden="true"></i>
+                </button>
+              </span>
+            <% } %>
           </div>
 
           <div class="auth-footer">

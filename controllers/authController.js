@@ -110,8 +110,14 @@ exports.logout = (req, res) => {
   });
 };
 
+const isMockOAuthEnabled = () => ['development', 'test'].includes(process.env.NODE_ENV);
+
 // Render Mock OAuth Consent Page
 exports.getMockOAuth = (req, res) => {
+  if (!isMockOAuthEnabled()) {
+    return res.status(403).send('Mock OAuth is disabled in this environment.');
+  }
+
   const { platform } = req.params;
 
   if (!['github', 'google', 'leetcode'].includes(platform)) {
@@ -136,6 +142,10 @@ exports.getMockOAuth = (req, res) => {
 
 // Handle Mock OAuth POST (simulates authorization response)
 exports.postMockOAuth = async (req, res) => {
+  if (!isMockOAuthEnabled()) {
+    return res.status(403).send('Mock OAuth is disabled in this environment.');
+  }
+
   const { platform } = req.params;
   const { username } = req.body;
 
