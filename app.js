@@ -78,6 +78,7 @@ app.use(csrfProtection);
 app.use((req, res, next) => {
   res.locals.isLoggedIn = !!req.session.userId;
   res.locals.userId = req.session.userId || null;
+  res.locals.isMockOAuthEnabled = ['development', 'test'].includes(process.env.NODE_ENV);
   next();
 });
 

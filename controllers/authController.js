@@ -110,20 +110,28 @@ exports.logout = (req, res) => {
   });
 };
 
+const isMockOAuthEnabled = () => ['development', 'test'].includes(process.env.NODE_ENV);
+
 // Render Mock OAuth Consent Page
 exports.getMockOAuth = (req, res) => {
+  if (!isMockOAuthEnabled()) {
+    return res.status(403).send('Mock OAuth is disabled in this environment.');
+  }
+
   const { platform } = req.params;
 
-  if (platform !== 'github' && platform !== 'leetcode') {
+  if (!['github', 'google', 'leetcode'].includes(platform)) {
     req.session.error = 'Invalid authentication provider';
     return res.redirect('/login');
   }
 
   // Generate a mock suggested username
   const randNum = Math.floor(Math.random() * 900) + 100;
-  const suggestedUsername = platform === 'github'
-    ? `github_dev_${randNum}`
-    : `leetcode_coder_${randNum}`;
+  const suggestedUsername = {
+    github: `github_dev_${randNum}`,
+    google: `google.user.${randNum}@gmail.com`,
+    leetcode: `leetcode_coder_${randNum}`
+  }[platform];
 
   res.render('mock-oauth', {
     platform,
@@ -134,8 +142,17 @@ exports.getMockOAuth = (req, res) => {
 
 // Handle Mock OAuth POST (simulates authorization response)
 exports.postMockOAuth = async (req, res) => {
+  if (!isMockOAuthEnabled()) {
+    return res.status(403).send('Mock OAuth is disabled in this environment.');
+  }
+
   const { platform } = req.params;
   const { username } = req.body;
+
+  if (!['github', 'google', 'leetcode'].includes(platform)) {
+    req.session.error = 'Invalid authentication provider';
+    return res.redirect('/login');
+  }
 
   if (!username || username.trim().length === 0) {
     req.session.error = 'Username is required to mock authorize';
@@ -143,7 +160,15 @@ exports.postMockOAuth = async (req, res) => {
   }
 
   const cleanUsername = username.trim();
-  const simulatedEmail = `${cleanUsername.toLowerCase()}@${platform}.com`;
+
+  if (platform === 'google' && !/^[^\s@]+@gmail\.com$/i.test(cleanUsername)) {
+    req.session.error = 'A valid Gmail address is required to mock authorize';
+    return res.redirect(`/auth/${platform}`);
+  }
+
+  const simulatedEmail = platform === 'google'
+    ? cleanUsername.toLowerCase()
+    : `${cleanUsername.toLowerCase()}@${platform}.com`;
 
   try {
     // Check if a user with this simulated social email already exists
@@ -177,12 +202,17 @@ exports.postMockOAuth = async (req, res) => {
 
     // Sign the user in
     req.session.userId = user._id;
+    const providerName = {
+      github: 'GitHub',
+      google: 'Google',
+      leetcode: 'LeetCode'
+    }[platform];
 
     if (user.isProfileComplete) {
-      req.session.success = `Welcome back! Authenticated via ${platform === 'github' ? 'GitHub' : 'LeetCode'}`;
+      req.session.success = `Welcome back! Authenticated via ${providerName}`;
       res.redirect('/dashboard');
     } else {
-      req.session.success = `Successfully authenticated via ${platform === 'github' ? 'GitHub' : 'LeetCode'}! Please complete your student profile.`;
+      req.session.success = `Successfully authenticated via ${providerName}! Please complete your student profile.`;
       res.redirect('/profile/setup');
     }
   } catch (error) {

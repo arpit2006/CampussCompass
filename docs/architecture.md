@@ -77,6 +77,8 @@ The routing pipeline uses session validation cookies (`express-session`) to chec
 * User registers (`POST /register`). The password is encrypted, user data is stored in the database, and `req.session.userId` is initialized.
 * User is automatically redirected to `/profile/setup` since `isProfileComplete` is `false`.
 
+* Google, GitHub, and LeetCode also expose mock OAuth consent flows for local development. The Google mock flow is available at `/auth/google` and does not require Google API credentials.
+
 ### 2. Dashboard Rendering & Progress Math
 
 When a student requests `/dashboard`:

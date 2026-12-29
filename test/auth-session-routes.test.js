@@ -113,11 +113,43 @@ const loginAs = async user => {
 test('logged-out users can access guest-only auth pages', async () => {
   const loginResponse = await request('/login');
   assert.equal(loginResponse.status, 200);
-  assert.match(await loginResponse.text(), /Welcome Back/);
+  const loginHtml = await loginResponse.text();
+  assert.match(loginHtml, /Welcome Back/);
+  assert.match(loginHtml, /\/auth\/google/);
 
   const registerResponse = await request('/register');
   assert.equal(registerResponse.status, 200);
-  assert.match(await registerResponse.text(), /Create Account/);
+  const registerHtml = await registerResponse.text();
+  assert.match(registerHtml, /Create Account/);
+  assert.match(registerHtml, /\/auth\/google/);
+});
+
+test('Google mock OAuth creates a user and starts the profile flow', async () => {
+  const googlePage = await request('/auth/google');
+  assert.equal(googlePage.status, 200);
+
+  const googleHtml = await googlePage.text();
+  assert.match(googleHtml, /Google/);
+  assert.match(googleHtml, /Mock OAuth interface/);
+
+  const csrfToken = extractCsrfToken(googleHtml);
+  const googleCookie = extractSessionCookie(googlePage);
+  const username = `google.test.${Date.now()}@gmail.com`;
+  const response = await request('/auth/google', {
+    method: 'POST',
+    headers: {
+      'content-type': 'application/x-www-form-urlencoded',
+      cookie: googleCookie
+    },
+    body: new URLSearchParams({
+      _csrf: csrfToken,
+      username
+    })
+  });
+
+  assert.equal(response.status, 302);
+  assert.equal(response.headers.get('location'), '/profile/setup');
+  assert.ok(await User.findOne({ email: username.toLowerCase() }));
 });
 
 test('logged-in users are redirected away from guest-only auth pages', async () => {
