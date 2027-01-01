@@ -26,6 +26,10 @@ app.set('views', path.join(__dirname, 'views'));
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
 
+// Serve static files before database initialization so assets remain available
+// even when the database is unavailable.
+app.use(express.static(path.join(__dirname, 'public'), { maxAge: '1d' }));
+
 // Lazy Database Connection & Synchronization Middleware
 let dbInitialized = false;
 app.use(async (req, res, next) => {
@@ -42,9 +46,6 @@ app.use(async (req, res, next) => {
   }
   next();
 });
-
-// Serve static files from the 'public' directory
-app.use(express.static(path.join(__dirname, 'public')));
 
 // Configure Express Session
 let sessionSecret = process.env.SESSION_SECRET;
