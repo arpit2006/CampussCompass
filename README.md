@@ -67,6 +67,10 @@
 - bcryptjs (Password hashing)
 - express-session (Session management)
 
+### Authentication and database security
+- Login submissions are limited to 5 per client IP in each running app instance's 15-minute window. Further attempts receive HTTP 429 until the window expires; deployments with multiple instances should configure a shared rate-limit store for a global limit.
+- PostgreSQL connections require TLS certificate verification. To use a private certificate authority, set `DATABASE_SSL_CA` to its PEM certificate; escaped `\n` sequences are converted to line breaks.
+
 ---
 
 ## ⚙️ Installation

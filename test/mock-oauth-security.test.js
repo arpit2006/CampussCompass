@@ -268,9 +268,33 @@ test('normal email/password registration and login continue to work', async () =
       })
     });
     assert.equal(registerRes.status, 302);
-    assert.equal(registerRes.headers.get('location'), '/profile/setup');
+    assert.equal(registerRes.headers.get('location'), '/login');
     const createdUser = await User.findOne({ email });
     assert.ok(createdUser);
+
+    const duplicateRegisterRes = await fetch(`${baseUrl}/register`, {
+      method: 'POST',
+      redirect: 'manual',
+      headers: { 'content-type': 'application/x-www-form-urlencoded' },
+      body: new URLSearchParams({
+        email,
+        password,
+        confirmPassword: password
+      })
+    });
+    assert.equal(duplicateRegisterRes.status, registerRes.status);
+    assert.equal(duplicateRegisterRes.headers.get('location'), registerRes.headers.get('location'));
+
+    const confirmationRes = await fetch(`${baseUrl}/login`, {
+      headers: { cookie: extractSessionCookie(registerRes) }
+    });
+    const confirmationHtml = await confirmationRes.text();
+    assert.match(confirmationHtml, /If registration is available for this email, you can now sign in/);
+
+    const duplicateConfirmationRes = await fetch(`${baseUrl}/login`, {
+      headers: { cookie: extractSessionCookie(duplicateRegisterRes) }
+    });
+    assert.equal(await duplicateConfirmationRes.text(), confirmationHtml);
 
     const loginRes = await fetch(`${baseUrl}/login`, {
       method: 'POST',
