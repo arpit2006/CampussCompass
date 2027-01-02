@@ -2,6 +2,19 @@ const { Sequelize } = require('sequelize');
 const path = require('path');
 const fs = require('fs');
 
+const createPostgresSslOptions = ca => {
+  const sslOptions = {
+    require: true,
+    rejectUnauthorized: true
+  };
+
+  if (ca) {
+    sslOptions.ca = ca.replace(/\\n/g, '\n');
+  }
+
+  return sslOptions;
+};
+
 // Force Vercel's bundler to include the PostgreSQL driver ('pg') and helper ('pg-hstore')
 // since Sequelize loads dialects dynamically, which Vercel's static file tracing (nft) misses.
 try {
@@ -25,10 +38,7 @@ if (process.env.DATABASE_URL) {
   // Enable SSL config for Heroku/Render/Supabase PostgreSQL
   if (process.env.DATABASE_URL.startsWith('postgres')) {
     options.dialectOptions = {
-      ssl: {
-        require: true,
-        rejectUnauthorized: false
-      }
+      ssl: createPostgresSslOptions(process.env.DATABASE_SSL_CA)
     };
   }
 
@@ -85,5 +95,6 @@ const connectDB = async () => {
 
 module.exports = {
   sequelize,
-  connectDB
+  connectDB,
+  createPostgresSslOptions
 };

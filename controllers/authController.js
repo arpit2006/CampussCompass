@@ -31,19 +31,16 @@ exports.postRegister = async (req, res) => {
     // Check if user already exists
     const userExists = await User.findOne({ email });
     if (userExists) {
-      req.session.error = 'An account with this email already exists';
-      return res.redirect('/register');
+      req.session.success = 'If registration is available for this email, you can now sign in.';
+      return res.redirect('/login');
     }
 
     // Create new user
     const user = new User({ email, password });
     await user.save();
 
-    // Log the user in by setting the session ID
-    req.session.userId = user._id;
-
-    // Redirect to profile setup
-    res.redirect('/profile/setup');
+    req.session.success = 'If registration is available for this email, you can now sign in.';
+    res.redirect('/login');
   } catch (error) {
     console.error('Registration Error:', error);
     req.session.error = 'An error occurred during registration. Please try again.';

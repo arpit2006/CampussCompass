@@ -124,6 +124,43 @@ test('logged-out users can access guest-only auth pages', async () => {
   assert.match(registerHtml, /\/auth\/google/);
 });
 
+test('login requests are limited to five attempts per client IP in 15 minutes', async () => {
+  const loginPage = await request('/login');
+  const csrfToken = extractCsrfToken(await loginPage.text());
+  const cookie = extractSessionCookie(loginPage);
+  const headers = {
+    'content-type': 'application/x-www-form-urlencoded',
+    cookie,
+    'x-forwarded-for': '198.51.100.42'
+  };
+
+  for (let attempt = 0; attempt < 5; attempt += 1) {
+    const response = await request('/login', {
+      method: 'POST',
+      headers,
+      body: new URLSearchParams({
+        _csrf: csrfToken,
+        email: 'unknown@example.com',
+        password: 'incorrect-password'
+      })
+    });
+    assert.equal(response.status, 302);
+  }
+
+  const limitedResponse = await request('/login', {
+    method: 'POST',
+    headers,
+    body: new URLSearchParams({
+      _csrf: csrfToken,
+      email: 'unknown@example.com',
+      password: 'incorrect-password'
+    })
+  });
+
+  assert.equal(limitedResponse.status, 429);
+  assert.match(await limitedResponse.text(), /Too many login attempts/);
+});
+
 test('Google mock OAuth creates a user and starts the profile flow', async () => {
   const googlePage = await request('/auth/google');
   assert.equal(googlePage.status, 200);
